@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* rodzajniki */
+  --color-der: #1d6fe0;
+  --color-der-soft: #e3eefc;
+  --color-die: #dc2f3a;
+  --color-die-soft: #fde6e7;
+  --color-das: #16a34a;
+  --color-das-soft: #dcf5e4;
+
+  /* marka: kamizelka odblaskowa + asfalt */
+  --color-hivis: #ffb800;
+  --color-hivis-dark: #d99a00;
+  --color-asphalt: #1f2937;
+  --color-ok: #22a447;
+  --color-ok-dark: #17803a;
+  --color-ok-soft: #dff5e5;
+  --color-bad: #e5383b;
+  --color-bad-dark: #b81f22;
+  --color-bad-soft: #fde4e4;
+  --color-paper: #f6f5f1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-asphalt);
+  font-family: var(--font-sans);
+}
+
+/* duże, „wciskane” przyciski w stylu 3D */
+@utility btn-3d {
+  border-bottom-width: 4px;
+  transition:
+    transform 80ms ease,
+    border-bottom-width 80ms ease,
+    filter 120ms ease;
+  &:active:not(:disabled) {
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 184 0 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(255 184 0 / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring {
+    animation: none;
+  }
 }

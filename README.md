@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🦺 Niemiecki w robocie
 
-## Getting Started
+Aplikacja webowa do nauki niemieckiego (w stylu Duolingo) dla Polaków pracujących w **transporcie** (kierowcy C+E, spedycja, magazyn) i na **budowie**. Od zera do poziomu A1–A2+, na prawdziwych sytuacjach z rampy, trasy, kontroli BAG i placu budowy – z uwzględnieniem **regionalizmów** (Moin / Servus / Tach, Brötchen / Semmel / Schrippe…).
 
-First, run the development server:
+## Szybki start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Otwórz <http://localhost:3000>. Nie trzeba żadnych kluczy API ani bazy danych – postępy zapisują się w `localStorage`, a lektor korzysta z wbudowanego w przeglądarkę Web Speech API.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Co jest w środku
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Onboarding** – wybór ścieżki (Transport / Budowlanka / Mix), regionu pracy (Północ, Bawaria, NRW, Wschód, całe Niemcy) i dziennego celu XP.
+- **Mapa lekcji** – 4 jednostki × 4 lekcje (16 lekcji, ponad 170 zadań). Kolejność jednostek zależy od wybranej branży; jednostka z „obcej” branży jest oznaczona jako dodatkowa.
+  1. Pierwszy dzień na robocie – powitania, przedstawianie się, liczby, godziny, pytanie o drogę
+  2. Na rampie i w trasie – CMR, załadunek, czas pracy kierowcy, awaria na autostradzie
+  3. Plac budowy i narzędzia – narzędzia, BHP, polecenia majstra, materiały, wymiary
+  4. Gramatyka w praktyce i sytuacje kryzysowe – czasowniki modalne, kontrola BAG/Polizei, zgłaszanie usterek (Perfekt), zakupy na przerwie
+- **6 typów zadań** – wybór/tłumaczenie z podpowiedziami słówek, słuchanie (TTS), układanie zdań z kafelków, dopasowywanie par, rodzajniki der/die/das, uzupełnianie luk.
+- **Karty „Uwaga na region!”** – 16 kart z wariantami dla Północy, Bawarii, NRW, Wschodu, Austrii i Szwajcarii; wariant z regionu użytkownika jest wyróżniony, a słowa w zadaniach (np. `{{gruss}}`) dopasowują się do regionu.
+- **Mini-ściągi gramatyczne** przed lekcją i w jej trakcie (ikona żarówki) – po polsku, bez żargonu.
+- **Grywalizacja** – 5 serc (−1 za błąd, +1 co 30 min, pełne odnowienie przez powtórkę „Napraw błędy”), XP, cel dzienny, passa dni.
+- **Słowniczek branżowy** – ~200 słówek z podziałem na branże, kolorami rodzajników (niebieski = der, czerwony = die, zielony = das), liczbą mnogą i wariantami regionalnymi + atlas regionalizmów.
+- **Lektor** – `speechSynthesis` z głosem `de-DE`, przycisk 🐢 „żółw” = tempo 0.8x.
 
-## Learn More
+## Struktura
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                    # trasy: / (mapa), /start, /lekcja/[id], /slowniczek, /profil
+  components/             # UI: mapa, odtwarzacz lekcji, zadania, karty, słowniczek
+  data/
+    curriculum.ts         # baza lekcji (4 jednostki, 16 lekcji)
+    vocabulary.ts         # słowniczek branżowy
+    regions.ts            # regiony, słowa regionalne {{token}}, karty „Uwaga na region!”
+    glossary.ts           # podpowiedzi słówek w zdaniach
+    types.ts
+  lib/
+    store.ts              # Zustand + persist (serca, XP, passa, postępy, błędy)
+    storage.ts            # warstwa zapisu – tu podmieniasz localStorage na bazę danych
+    speech.ts             # Web Speech API (de-DE, 0.8x)
+    path.ts               # kolejność jednostek i odblokowywanie lekcji
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Dodawanie treści
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Lekcje to zwykłe obiekty w `src/data/curriculum.ts` budowane pomocnikami `mc`, `tr`, `listen`, `wb`, `match`, `art`, `fill` i `region`. Słowo zależne od regionu zapisz jako `{{klucz}}` i dodaj warianty do `REGIONAL_LEXICON` w `regions.ts`.
 
-## Deploy on Vercel
+### Podpięcie bazy danych
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`src/lib/storage.ts` eksportuje obiekt `StateStorage` używany przez Zustand. Podmień go na implementację, która czyta/zapisuje przez API (Supabase, Firebase, własny backend) – reszta aplikacji się nie zmienia.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Stack
+
+Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand
+
+## Skrypty
+
+| Komenda          | Opis                       |
+| ---------------- | -------------------------- |
+| `npm run dev`    | serwer deweloperski        |
+| `npm run build`  | build produkcyjny          |
+| `npm run start`  | uruchomienie buildu        |
+| `npm run lint`   | ESLint                     |
