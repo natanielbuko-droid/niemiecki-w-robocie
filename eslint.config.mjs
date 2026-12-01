@@ -16,7 +16,7 @@ const eslintConfig = defineConfig([
   ]),
   {
     // proces główny Electrona to CommonJS
-    files: ["electron/**/*.cjs"],
+    files: ["electron/**/*.cjs", "scripts/**/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 ]);

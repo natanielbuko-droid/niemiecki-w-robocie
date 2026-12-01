@@ -20,8 +20,6 @@ Gotowe pliki są w zakładce [Releases](https://github.com/natanielbuko-droid/ni
 
 Pliki nie są podpisane certyfikatem, więc Windows SmartScreen może pokazać ostrzeżenie: **Więcej informacji → Uruchom mimo to**.
 
-**Lektor:** wersja desktopowa korzysta z głosów zainstalowanych w Windows. Jeśli nie słychać niemieckiego, zainstaluj głos: *Ustawienia → Czas i język → Mowa → Dodaj głosy → Deutsch (Deutschland)* i uruchom aplikację ponownie.
-
 Samodzielne zbudowanie .exe:
 
 ```bash
@@ -42,7 +40,7 @@ npm run desktop      # podgląd wersji desktopowej bez pakowania
 - **Mini-ściągi gramatyczne** przed lekcją i w jej trakcie (ikona żarówki) – po polsku, bez żargonu.
 - **Grywalizacja** – 5 serc (−1 za błąd, +1 co 30 min, pełne odnowienie przez powtórkę „Napraw błędy”), XP, cel dzienny, passa dni.
 - **Słowniczek branżowy** – ~200 słówek z podziałem na branże, kolorami rodzajników (niebieski = der, czerwony = die, zielony = das), liczbą mnogą i wariantami regionalnymi + atlas regionalizmów.
-- **Lektor** – `speechSynthesis` z głosem `de-DE`, przycisk 🐢 „żółw” = tempo 0.8x.
+- **Lektor** – ponad 500 wbudowanych nagrań naturalnym niemieckim głosem neuronowym (Piper, głos „Thorsten”), działa offline i bez instalowania głosów w systemie; przycisk 🐢 „żółw” = tempo 0.8x. Dla fraz bez nagrania zapasowo używany jest głos `de-DE` z Web Speech API.
 
 ## Struktura
 
@@ -67,13 +65,27 @@ src/
 
 Lekcje to zwykłe obiekty w `src/data/curriculum.ts` budowane pomocnikami `mc`, `tr`, `listen`, `wb`, `match`, `art`, `fill` i `region`. Słowo zależne od regionu zapisz jako `{{klucz}}` i dodaj warianty do `REGIONAL_LEXICON` w `regions.ts`.
 
+### Nagrania lektora
+
+Nagrania leżą w `public/audio/` (nazwa pliku = hash tekstu, lista w `src/data/audio-manifest.json`). Po dodaniu lub zmianie zdań w kursie wygeneruj brakujące nagrania:
+
+```bash
+# jednorazowo: środowisko z Piper TTS i głos (CC0, ~110 MB)
+python -m venv .tts/venv
+.tts/venv/Scripts/python -m pip install piper-tts          # Linux/macOS: .tts/venv/bin/python
+curl -L -o .tts/voices/de_DE-thorsten-high.onnx      --create-dirs https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
+curl -L -o .tts/voices/de_DE-thorsten-high.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json
+
+npm run audio   # zbiera frazy z kursu i nagrywa tylko brakujące (wymaga ffmpeg)
+```
+
 ### Podpięcie bazy danych
 
 `src/lib/storage.ts` eksportuje obiekt `StateStorage` używany przez Zustand. Podmień go na implementację, która czyta/zapisuje przez API (Supabase, Firebase, własny backend) – reszta aplikacji się nie zmienia.
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand · Electron (wersja .exe)
+Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand · Electron (wersja .exe) · Piper TTS (nagrania lektora)
 
 ## Skrypty
 
@@ -85,3 +97,8 @@ Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Mot
 | `npm run lint`   | ESLint                     |
 | `npm run desktop`| wersja desktopowa (Electron) |
 | `npm run dist:win` | budowa plików .exe (portable + instalator) |
+| `npm run audio`  | generowanie brakujących nagrań lektora |
+
+## Licencje
+
+Głos lektora: [Thorsten](https://www.thorsten-voice.de/) (Thorsten Müller, CC0), model [Piper](https://github.com/rhasspy/piper-voices).

@@ -44,3 +44,6 @@ next-env.d.ts
 
 # desktop (Electron)
 /dist-desktop/
+
+# generator nagrań lektora (venv + model głosu)
+/.tts/

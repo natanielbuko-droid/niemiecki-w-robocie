@@ -2,12 +2,13 @@
 
 import { BookOpen, Flame, GraduationCap, RotateCcw, Volume2, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ALL_LESSONS } from "@/data/curriculum";
 import { REGIONS, VARIANT_FLAGS, resolveRegional } from "@/data/regions";
 import type { Region, Track } from "@/data/types";
 import { VOCABULARY } from "@/data/vocabulary";
-import { speak, speechSupported, voiceInstallHint } from "@/lib/speech";
+import { speak } from "@/lib/speech";
+import { VOICE_TEST } from "@/lib/spoken";
 import { effectiveStreak, todayXp, useApp, type Settings } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Button, ProgressBar, Sheet } from "./ui";
@@ -35,16 +36,6 @@ export function Profile() {
   const lessonsDone = ALL_LESSONS.filter((l) => s.completed[l.id]).length;
   const words = VOCABULARY.filter((v) => s.completed[v.lesson]).length;
   const [confirmReset, setConfirmReset] = useState(false);
-  const [hasGermanVoice, setHasGermanVoice] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    if (!speechSupported()) return;
-    const check = () =>
-      setHasGermanVoice(window.speechSynthesis.getVoices().some((v) => v.lang?.toLowerCase().startsWith("de")));
-    check();
-    window.speechSynthesis.addEventListener("voiceschanged", check);
-    return () => window.speechSynthesis.removeEventListener("voiceschanged", check);
-  }, []);
 
   return (
     <div className="space-y-8 pt-4">
@@ -136,25 +127,22 @@ export function Profile() {
         </div>
 
         <div className="rounded-2xl border-2 border-stone-200 bg-white p-4">
-          <div className="text-lg font-black">Lektor (Web Speech API)</div>
+          <div className="text-lg font-black">Lektor</div>
           <p className="text-sm font-semibold text-stone-500">
-            {!speechSupported()
-              ? "Twoja przeglądarka nie obsługuje syntezy mowy."
-              : hasGermanVoice === false
-                ? `Nie znaleziono niemieckiego głosu – lektor jest wyłączony. ${voiceInstallHint()}`
-                : "Głos de-DE z Twojego telefonu/komputera. Działa bez internetu, jeśli głos jest zainstalowany."}
+            Wbudowane nagrania naturalnym niemieckim głosem (Thorsten). Działają bez internetu i bez instalowania
+            głosów w systemie.
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Button
               variant="secondary"
-              onClick={() => speak(resolveRegional("{{gruss}}! Ich bin Fahrer aus Polen.", s.region))}
+              onClick={() => speak(resolveRegional(VOICE_TEST, s.region))}
               className="text-base"
             >
               <Volume2 className="size-5" strokeWidth={2.5} /> Test
             </Button>
             <Button
               variant="secondary"
-              onClick={() => speak(resolveRegional("{{gruss}}! Ich bin Fahrer aus Polen.", s.region), { slow: true })}
+              onClick={() => speak(resolveRegional(VOICE_TEST, s.region), { slow: true })}
               className="text-base"
             >
               🐢 Wolniej

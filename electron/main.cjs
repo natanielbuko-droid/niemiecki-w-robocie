@@ -52,7 +52,7 @@ function createWindow() {
     backgroundColor: "#f6f5f1",
     autoHideMenuBar: true,
     icon: path.join(__dirname, "..", "build", "icon.png"),
-    webPreferences: { contextIsolation: true, sandbox: true },
+    webPreferences: { contextIsolation: true, sandbox: true, autoplayPolicy: "no-user-gesture-required" },
   });
 
   // linki zewnętrzne otwieraj w przeglądarce systemowej

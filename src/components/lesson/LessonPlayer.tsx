@@ -31,13 +31,8 @@ import { LoadingScreen } from "../AppShell";
 import { GrammarCard, RegionalTipCard } from "../cards";
 import { SpeakInline } from "../speech";
 import { Button, ProgressBar, Sheet, UNIT_COLORS } from "../ui";
+import { ChoiceView, FillView, GenderView, ListenView, MatchView, WordBankView } from "./exercises";
 import {
-  ChoiceView,
-  FillView,
-  GenderView,
-  ListenView,
-  MatchView,
-  WordBankView,
   checkAnswer,
   correctAnswerText,
   germanAfterAnswer,
@@ -45,7 +40,7 @@ import {
   makeTiles,
   type AnswerValue,
   type Status,
-} from "./exercises";
+} from "@/lib/exerciseLogic";
 
 const REVIEW_SIZE = 8;
 

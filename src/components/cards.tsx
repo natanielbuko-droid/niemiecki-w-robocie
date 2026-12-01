@@ -1,6 +1,7 @@
 import { Lightbulb, MapPin } from "lucide-react";
 import { REGIONS, VARIANT_FLAGS, VARIANT_LABELS, variantMatchesRegion } from "@/data/regions";
 import type { GrammarTip, Region, RegionalTip } from "@/data/types";
+import { tipSpeakText } from "@/lib/spoken";
 import { cn } from "@/lib/utils";
 import { SpeakInline } from "./speech";
 import { GenderedWord, RichText } from "./ui";
@@ -77,7 +78,7 @@ export function RegionalTipCard({ tip, region }: { tip: RegionalTip; region: Reg
           </div>
           <div className="mt-1 flex items-center gap-2">
             <GenderedWord text={mine.word} className="flex-1 text-2xl font-black" />
-            <SpeakInline text={mine.word.split("/")[0].replace(/\(.*?\)/g, "").trim()} />
+            <SpeakInline text={tipSpeakText(mine.word)} />
           </div>
           {mine.note && <div className="mt-1 font-semibold text-stone-600">{mine.note}</div>}
         </div>

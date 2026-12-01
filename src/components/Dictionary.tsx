@@ -8,6 +8,7 @@ import { REGIONAL_TIPS, REGIONS, VARIANT_FLAGS, VARIANT_LABELS, variantMatchesRe
 import type { Region, RegionalTip, Sector, VocabEntry } from "@/data/types";
 import { VOCABULARY } from "@/data/vocabulary";
 import { useApp } from "@/lib/store";
+import { vocabSpeakText } from "@/lib/spoken";
 import { cn, plural } from "@/lib/utils";
 import { RegionalTipCard } from "./cards";
 import { SpeakInline } from "./speech";
@@ -210,7 +211,7 @@ export function Dictionary() {
 function WordRow({ v, region }: { v: VocabEntry; region: Region }) {
   const [open, setOpen] = useState(false);
   const g = v.gender ? GENDER_STYLES[v.gender] : null;
-  const spoken = v.gender ? `${v.gender} ${v.de}` : v.de.replace("…", "");
+  const spoken = vocabSpeakText(v);
   return (
     <li className={cn("overflow-hidden rounded-2xl border-2 bg-white", g ? g.border : "border-stone-200")}>
       <div className="flex items-center gap-2 p-3">
