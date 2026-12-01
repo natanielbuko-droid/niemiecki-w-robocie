@@ -11,6 +11,24 @@ npm run dev
 
 Otwórz <http://localhost:3000>. Nie trzeba żadnych kluczy API ani bazy danych – postępy zapisują się w `localStorage`, a lektor korzysta z wbudowanego w przeglądarkę Web Speech API.
 
+## Wersja na Windows (.exe)
+
+Gotowe pliki są w zakładce [Releases](https://github.com/natanielbuko-droid/niemiecki-w-robocie/releases):
+
+- `NiemieckiWRobocie-…-portable.exe` – jeden plik, uruchamiasz bez instalacji,
+- `NiemieckiWRobocie-…-instalator.exe` – instalator ze skrótem na pulpicie.
+
+Pliki nie są podpisane certyfikatem, więc Windows SmartScreen może pokazać ostrzeżenie: **Więcej informacji → Uruchom mimo to**.
+
+**Lektor:** wersja desktopowa korzysta z głosów zainstalowanych w Windows. Jeśli nie słychać niemieckiego, zainstaluj głos: *Ustawienia → Czas i język → Mowa → Dodaj głosy → Deutsch (Deutschland)* i uruchom aplikację ponownie.
+
+Samodzielne zbudowanie .exe:
+
+```bash
+npm run dist:win     # statyczny eksport Next.js + electron-builder → dist-desktop/
+npm run desktop      # podgląd wersji desktopowej bez pakowania
+```
+
 ## Co jest w środku
 
 - **Onboarding** – wybór ścieżki (Transport / Budowlanka / Mix), regionu pracy (Północ, Bawaria, NRW, Wschód, całe Niemcy) i dziennego celu XP.
@@ -55,7 +73,7 @@ Lekcje to zwykłe obiekty w `src/data/curriculum.ts` budowane pomocnikami `mc`, 
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand
+Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand · Electron (wersja .exe)
 
 ## Skrypty
 
@@ -65,3 +83,5 @@ Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Mot
 | `npm run build`  | build produkcyjny          |
 | `npm run start`  | uruchomienie buildu        |
 | `npm run lint`   | ESLint                     |
+| `npm run desktop`| wersja desktopowa (Electron) |
+| `npm run dist:win` | budowa plików .exe (portable + instalator) |

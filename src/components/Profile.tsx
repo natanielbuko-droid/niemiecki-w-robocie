@@ -7,7 +7,7 @@ import { ALL_LESSONS } from "@/data/curriculum";
 import { REGIONS, VARIANT_FLAGS, resolveRegional } from "@/data/regions";
 import type { Region, Track } from "@/data/types";
 import { VOCABULARY } from "@/data/vocabulary";
-import { speak, speechSupported } from "@/lib/speech";
+import { speak, speechSupported, voiceInstallHint } from "@/lib/speech";
 import { effectiveStreak, todayXp, useApp, type Settings } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Button, ProgressBar, Sheet } from "./ui";
@@ -141,7 +141,7 @@ export function Profile() {
             {!speechSupported()
               ? "Twoja przeglądarka nie obsługuje syntezy mowy."
               : hasGermanVoice === false
-                ? "Nie znaleziono niemieckiego głosu. Na Androidzie: Ustawienia → Zamiana tekstu na mowę → zainstaluj język niemiecki."
+                ? `Nie znaleziono niemieckiego głosu – lektor jest wyłączony. ${voiceInstallHint()}`
                 : "Głos de-DE z Twojego telefonu/komputera. Działa bez internetu, jeśli głos jest zainstalowany."}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">

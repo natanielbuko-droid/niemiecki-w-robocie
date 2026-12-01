@@ -40,8 +40,32 @@ function clean(text: string): string {
   return text.replace(/_{2,}/g, "…").replace(/[„”"]/g, "").replace(/\s+–\s+/g, ". ");
 }
 
+/**
+ * Czy brakuje niemieckiego głosu? true tylko, gdy lista głosów jest już wczytana
+ * i nie ma w niej żadnego „de-*” (np. Windows bez pakietu mowy Deutsch).
+ */
+export function germanVoiceMissing(): boolean {
+  if (!speechSupported()) return true;
+  const voices = window.speechSynthesis.getVoices();
+  return voices.length > 0 && !voices.some((v) => v.lang?.toLowerCase().startsWith("de"));
+}
+
+/** Instrukcja instalacji głosu zależna od systemu. */
+export function voiceInstallHint(): string {
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  if (/Android/i.test(ua))
+    return "Android: Ustawienia → Zarządzanie ogólne → Zamiana tekstu na mowę → zainstaluj język niemiecki.";
+  if (/iPhone|iPad|Mac/i.test(ua)) return "Ustawienia → Dostępność → Mowa → Głosy → Deutsch.";
+  return "Windows: Ustawienia → Czas i język → Mowa → Dodaj głosy → Deutsch (Deutschland). Potem uruchom aplikację ponownie.";
+}
+
 export function speak(text: string, opts: { slow?: boolean; onEnd?: () => void } = {}): boolean {
   if (!speechSupported()) return false;
+  // bez niemieckiego głosu system czytałby niemiecki tekst polskim lektorem – lepiej nie czytać
+  if (germanVoiceMissing()) {
+    opts.onEnd?.();
+    return false;
+  }
   const synth = window.speechSynthesis;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(clean(text));

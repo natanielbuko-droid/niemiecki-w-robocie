@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Snail, Volume2 } from "lucide-react";
 import { useState } from "react";
-import { speak, speechSupported } from "@/lib/speech";
+import { speak, speechSupported, voiceInstallHint } from "@/lib/speech";
 import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -19,17 +19,31 @@ export function SpeakButtons({
 }) {
   const slowDefault = useApp((s) => s.settings.slowAudio);
   const [playing, setPlaying] = useState<"normal" | "slow" | null>(null);
+  const [missing, setMissing] = useState(false);
 
   if (!speechSupported()) return null;
 
   const play = (slow: boolean) => {
     setPlaying(slow ? "slow" : "normal");
-    speak(text, { slow, onEnd: () => setPlaying(null) });
+    const ok = speak(text, { slow, onEnd: () => setPlaying(null) });
+    setMissing(!ok);
   };
 
   const big = size === "lg";
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn("relative flex items-center gap-2", className)}>
+      {missing && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setMissing(false);
+          }}
+          className="absolute left-0 top-full z-30 mt-2 w-72 rounded-xl bg-asphalt p-3 text-left text-sm font-bold leading-snug text-white shadow-lg"
+        >
+          Brak niemieckiego głosu w systemie. {voiceInstallHint()}
+        </button>
+      )}
       <motion.button
         type="button"
         whileTap={{ scale: 0.92 }}
