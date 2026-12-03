@@ -77,7 +77,7 @@ export function Onboarding() {
   const canNext = step === 0 || (step === 1 && !!t) || (step === 2 && !!r) || (step === 3 && !!g);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-4">
+    <div className="mx-auto flex min-h-app max-w-xl flex-col px-4">
       {step > 0 && (
         <div className="flex h-16 items-center gap-3">
           <button

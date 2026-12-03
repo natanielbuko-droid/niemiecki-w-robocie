@@ -11,12 +11,13 @@ import { tipSpeakText } from "@/lib/spoken";
 import { HEART_REGEN_MIN, MAX_HEARTS, effectiveStreak, todayXp, useApp, useHydrated } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { RegionalTipCard } from "./cards";
+import { InstallHint } from "./InstallHint";
 import { SpeakInline } from "./speech";
 import { GenderedWord, Sheet } from "./ui";
 
 export function LoadingScreen() {
   return (
-    <div className="grid min-h-dvh place-items-center" role="status" aria-label="Wczytywanie">
+    <div className="grid min-h-app place-items-center" role="status" aria-label="Wczytywanie">
       <motion.div
         className="size-14 rounded-2xl bg-hivis"
         animate={{ rotate: [0, 90, 180, 270, 360] }}
@@ -97,7 +98,7 @@ export function StatsBar() {
   const hearts = useApp((s) => s.hearts);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper lg:hidden">
+    <header className="sticky top-safe z-30 border-b border-line bg-paper lg:hidden">
       <div className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
         <div className="flex items-center gap-1.5 text-xl font-black" aria-label={`Passa: ${streak}`}>
           <Flame className={cn("size-6", streak > 0 ? "fill-flame text-flame" : "text-faint")} strokeWidth={2.5} />
@@ -159,7 +160,7 @@ export function BottomNav() {
 function Sidebar() {
   const path = usePathname();
   return (
-    <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line bg-surface p-4 lg:flex">
+    <aside className="sticky top-safe hidden h-app w-56 shrink-0 flex-col border-r border-line bg-surface p-4 lg:flex">
       <div className="flex items-center gap-3 px-1 pb-6 pt-1">
         <Logo />
         <span className="text-lg font-black leading-tight">
@@ -227,7 +228,7 @@ function ProgressRail() {
 
   return (
     <>
-    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 space-y-4 overflow-y-auto py-6 pr-6 lg:block">
+    <aside className="sticky top-safe hidden h-app w-72 shrink-0 space-y-4 overflow-y-auto py-6 pr-6 lg:block">
       <section className="rounded-2xl bg-surface p-4">
         <div className="flex items-center gap-4">
           <GoalRing value={xp / s.dailyGoal} />
@@ -308,11 +309,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   const ready = useReadyApp();
   if (!ready) return <LoadingScreen />;
   return (
-    <div className="mx-auto min-h-dvh max-w-7xl lg:flex">
+    <div className="mx-auto min-h-app max-w-7xl lg:flex">
       <Sidebar />
       <div className="min-w-0 flex-1 pb-28 lg:pb-10">
         <StatsBar />
-        <main className="mx-auto max-w-xl px-4 lg:max-w-2xl lg:px-6 lg:pt-2">{children}</main>
+        <main className="mx-auto max-w-xl px-4 lg:max-w-2xl lg:px-6 lg:pt-2">
+          <InstallHint />
+          {children}
+        </main>
       </div>
       <ProgressRail />
       <BottomNav />

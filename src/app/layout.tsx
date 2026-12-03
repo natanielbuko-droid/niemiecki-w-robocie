@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import { InlineScript } from "@/components/InlineScript";
+import { PwaSupport } from "@/components/PwaSupport";
 import { ThemeSync } from "@/components/ThemeSync";
+import { asset } from "@/lib/basePath";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -16,6 +18,12 @@ export const metadata: Metadata = {
   description:
     "Nauka niemieckiego od zera do A2 dla Polaków w transporcie i budowlance: rampa, trasa, plac budowy, regionalizmy.",
   applicationName: "Niemiecki w robocie",
+  // instalacja na telefonie; adresy w manifeście są względne, więc działa w każdym podkatalogu
+  manifest: asset("/manifest.webmanifest"),
+  // ikona i pasek stanu po dodaniu do ekranu początkowego iPhone'a
+  icons: { apple: asset("/icons/apple-touch-icon.png") },
+  appleWebApp: { title: "Niemiecki", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -33,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full">
         <ThemeSync />
+        <PwaSupport />
         {children}
       </body>
     </html>
