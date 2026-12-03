@@ -2,6 +2,22 @@
 
 Aplikacja webowa do nauki niemieckiego (w stylu Duolingo) dla Polaków pracujących w **transporcie** (kierowcy C+E, spedycja, magazyn) i na **budowie**. Od zera do poziomu A1–A2+, na prawdziwych sytuacjach z rampy, trasy, kontroli BAG i placu budowy – z uwzględnieniem **regionalizmów** (Moin / Servus / Tach, Brötchen / Semmel / Schrippe…).
 
+## 📱 Na telefonie (iPhone i Android)
+
+**[▶ Otwórz aplikację](https://natanielbuko-droid.github.io/niemiecki-w-robocie/)** albo zeskanuj kod aparatem telefonu:
+
+<img src=".github/qr-telefon.png" alt="Kod QR do aplikacji" width="180">
+
+Żeby mieć ikonę na ekranie i lekcje bez internetu:
+
+| iPhone (Safari) | Android (Chrome) |
+| --- | --- |
+| 1. Otwórz link w **Safari** | 1. Otwórz link w **Chrome** |
+| 2. Stuknij **Udostępnij** (kwadrat ze strzałką) | 2. Stuknij **Zainstaluj** w podpowiedzi w aplikacji albo **⋮ → Dodaj do ekranu głównego** |
+| 3. Wybierz **„Do ekranu początkowego”** → **Dodaj** | |
+
+Przy pierwszym otwarciu aplikacja pobiera do pamięci telefonu ok. 5 MB (razem z nagraniami lektora) – potem działa bez zasięgu. Postępy zapisują się na telefonie; aplikacja z ekranu początkowego ma osobne postępy niż strona otwarta w Safari.
+
 ## Szybki start
 
 ```bash
@@ -26,6 +42,17 @@ Samodzielne zbudowanie .exe:
 npm run dist:win     # statyczny eksport Next.js + electron-builder → dist-desktop/
 npm run desktop      # podgląd wersji desktopowej bez pakowania
 ```
+
+## Wersja na telefon – jak to działa
+
+Strona to statyczny eksport Next.js na GitHub Pages, budowany automatycznie przy każdym pushu do `main` (`.github/workflows/pages.yml`). Ręcznie: zakładka **Actions → Wersja na telefon → Run workflow**.
+
+- `npm run build:pages` – eksport z `BASE_PATH=/niemiecki-w-robocie` + generowanie `out/sw.js` (`scripts/build-sw.mjs`),
+- `public/manifest.webmanifest` + ikony w `public/icons/` (generator: `python scripts/make-pwa-icons.py`),
+- service worker zapisuje całą aplikację i nagrania w pamięci telefonu; strony pobiera najpierw z sieci (świeża wersja), a bez zasięgu z pamięci,
+- na iPhonie aplikacja działa na pełnym ekranie pod paskiem stanu (`black-translucent`), odstępy pod notchem dają klasy `min-h-app`, `top-safe`, `safe-bottom`.
+
+Jednorazowo w ustawieniach repozytorium: **Settings → Pages → Source: GitHub Actions**.
 
 ## Co jest w środku
 
@@ -87,7 +114,7 @@ npm run audio   # zbiera frazy z kursu i nagrywa tylko brakujące (wymaga ffmpeg
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand · Electron (wersja .exe) · Piper TTS (nagrania lektora)
+Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide React · Zustand · Electron (wersja .exe) · PWA na GitHub Pages (wersja na telefon) · Piper TTS (nagrania lektora)
 
 ## Skrypty
 
@@ -95,6 +122,7 @@ Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS 4 · Framer Mot
 | ---------------- | -------------------------- |
 | `npm run dev`    | serwer deweloperski        |
 | `npm run build`  | build produkcyjny          |
+| `npm run build:pages` | wersja na telefon (PWA) do `out/` pod GitHub Pages |
 | `npm run start`  | uruchomienie buildu        |
 | `npm run lint`   | ESLint                     |
 | `npm run desktop`| wersja desktopowa (Electron) |

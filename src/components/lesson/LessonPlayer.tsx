@@ -243,7 +243,7 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
   /* ----------------------------------------------------------------- brak lekcji */
   if (!isReview && !lesson) {
     return (
-      <div className="mx-auto grid min-h-dvh max-w-xl place-items-center p-6 text-center">
+      <div className="mx-auto grid min-h-app max-w-xl place-items-center p-6 text-center">
         <div>
           <p className="text-2xl font-black">Nie ma takiej lekcji.</p>
           <Button className="mt-6" onClick={() => router.replace("/")}>
@@ -341,7 +341,7 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
   /* ----------------------------------------------------------------- ekran: ściąga przed lekcją */
   if (phase === "intro" && resolvedGrammar) {
     return (
-      <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4">
+      <div className="mx-auto flex min-h-app max-w-2xl flex-col px-4">
         <div className="flex h-16 items-center">
           <button
             onClick={() => router.replace("/")}
@@ -380,9 +380,9 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
   const tipId = isRegional ? step.tip : null;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col">
+    <div className="mx-auto flex min-h-app max-w-2xl flex-col">
       {/* nagłówek */}
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-3 bg-paper px-4">
+      <header className="sticky top-safe z-20 flex h-16 items-center gap-3 bg-paper px-4">
         <button
           onClick={() => setConfirmQuit(true)}
           aria-label="Przerwij lekcję"
@@ -623,7 +623,7 @@ function FeedbackPanel({
 
 function FullScreen({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 py-10 text-center">
+    <div className="mx-auto flex min-h-app max-w-md flex-col items-center justify-center px-6 py-10 text-center">
       {children}
     </div>
   );

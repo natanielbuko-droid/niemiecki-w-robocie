@@ -123,6 +123,18 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  /* iPhone z ekranu początkowego rysuje stronę pod paskiem stanu (black-translucent) */
+  padding-top: env(safe-area-inset-top);
+}
+
+/* tło pod paskiem stanu / notchem – przewijana treść nie wchodzi pod zegar i baterię */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: var(--paper);
+  z-index: 40;
 }
 
 ::selection {
@@ -155,6 +167,19 @@ body {
     transform: translateY(2px);
     border-bottom-width: 2px;
   }
+}
+
+/* wysokość ekranu bez paska stanu iPhone'a (poza iPhone'em = 100dvh) */
+@utility min-h-app {
+  min-height: calc(100dvh - env(safe-area-inset-top));
+}
+
+@utility h-app {
+  height: calc(100dvh - env(safe-area-inset-top));
+}
+
+@utility top-safe {
+  top: env(safe-area-inset-top);
 }
 
 @utility safe-bottom {

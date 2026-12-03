@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "build:static": "cross-env STATIC_EXPORT=1 next build",
+    "build:pages": "cross-env STATIC_EXPORT=1 PWA=1 BASE_PATH=/niemiecki-w-robocie next build && cross-env BASE_PATH=/niemiecki-w-robocie node scripts/build-sw.mjs",
     "desktop": "npm run build:static && electron .",
     "dist:win": "npm run build:static && electron-builder --win",
     "audio": "tsx scripts/collect-phrases.ts && node scripts/run-tts.cjs"

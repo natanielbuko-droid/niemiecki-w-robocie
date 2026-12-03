@@ -12,6 +12,7 @@
  * Tempo „żółw” = 0.8x (z zachowaniem wysokości głosu).
  */
 import manifest from "@/data/audio-manifest.json";
+import { asset } from "./basePath";
 import { audioKey, speechText } from "./spoken";
 
 export const NORMAL_RATE = 1;
@@ -90,7 +91,7 @@ export function speak(text: string, opts: { slow?: boolean; onEnd?: () => void }
 
   if (RECORDED.has(key)) {
     player ??= new Audio();
-    player.src = `/audio/${key}.mp3`;
+    player.src = asset(`/audio/${key}.mp3`);
     player.playbackRate = slow ? SLOW_RATE : NORMAL_RATE;
     player.preservesPitch = true;
     const done = () => opts.onEnd?.();
