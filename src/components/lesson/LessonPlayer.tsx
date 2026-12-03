@@ -262,10 +262,10 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
     return (
       <FullScreen>
         <motion.div initial={{ scale: 0.5 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 12 }}>
-          <HeartCrack className="mx-auto size-28 text-bad" strokeWidth={2} />
+          <HeartCrack className="mx-auto size-28 text-bad-ink" strokeWidth={2} />
         </motion.div>
         <h1 className="mt-4 text-3xl font-black">Skończyły się serca</h1>
-        <p className="mt-2 text-lg font-semibold text-stone-600">
+        <p className="mt-2 text-lg font-semibold text-soft">
           Zrób krótką powtórkę „Napraw błędy” – odnowi wszystkie {MAX_HEARTS} serc. Serca odnawiają się też same: 1 co 30
           minut.
         </p>
@@ -302,28 +302,28 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
         <h1 className="mt-6 text-3xl font-black">
           {isReview ? "Serca odnowione!" : perfect ? "Bezbłędnie! Respekt!" : "Lekcja ukończona!"}
         </h1>
-        <p className="mt-1 text-lg font-semibold text-stone-600">
+        <p className="mt-1 text-lg font-semibold text-soft">
           {isReview ? "Błędy poprawione. Wracaj do roboty!" : `${title} – zaliczone.`}
         </p>
         <div className="mt-8 grid w-full grid-cols-3 gap-3">
-          <Stat icon={Zap} label="XP" value={`+${result.xp}`} color="text-hivis-dark" border="border-hivis" />
+          <Stat icon={Zap} label="XP" value={`+${result.xp}`} color="text-warn-ink" border="border-hivis" />
           <Stat
             icon={Target}
             label="Trafność"
             value={`${Math.round(result.accuracy * 100)}%`}
-            color="text-ok-dark"
+            color="text-ok-ink"
             border="border-ok"
           />
           <Stat
             icon={Clock}
             label="Czas"
             value={`${Math.floor(result.seconds / 60)}:${String(result.seconds % 60).padStart(2, "0")}`}
-            color="text-der"
+            color="text-der-ink"
             border="border-der"
           />
         </div>
         {newWords > 0 && (
-          <div className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-sky-50 p-4 text-left font-bold text-sky-900">
+          <div className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-der-soft p-4 text-left font-bold text-der-ink">
             <BookOpen className="size-6 shrink-0" strokeWidth={2.5} />
             {newWords} {plural(newWords, "nowe słówko trafiło", "nowe słówka trafiły", "nowych słówek trafiło")} do
             słowniczka.
@@ -341,24 +341,24 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
   /* ----------------------------------------------------------------- ekran: ściąga przed lekcją */
   if (phase === "intro" && resolvedGrammar) {
     return (
-      <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-4">
+      <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4">
         <div className="flex h-16 items-center">
           <button
             onClick={() => router.replace("/")}
             aria-label="Zamknij"
-            className="grid size-11 place-items-center rounded-xl text-stone-500 hover:bg-stone-200"
+            className="grid size-11 place-items-center rounded-xl text-muted hover:bg-track"
           >
             <X className="size-7" strokeWidth={3} />
           </button>
-          <div className={cn("ml-2 text-sm font-black uppercase tracking-wider", unitColor.text)}>
-            {unit ? `Jednostka ${unit.number} · ` : ""}
+          <div className={cn("ml-2 text-sm font-black", unitColor.text)}>
+            {unit ? `${unit.title} · ` : ""}
             {title}
           </div>
         </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex-1 rounded-3xl border-2 border-violet-200 bg-white p-5"
+          className="flex-1 rounded-3xl border-2 border-line bg-surface p-5"
         >
           <GrammarCard tip={resolvedGrammar} />
         </motion.div>
@@ -380,13 +380,13 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
   const tipId = isRegional ? step.tip : null;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col">
       {/* nagłówek */}
       <header className="sticky top-0 z-20 flex h-16 items-center gap-3 bg-paper px-4">
         <button
           onClick={() => setConfirmQuit(true)}
           aria-label="Przerwij lekcję"
-          className="grid size-11 shrink-0 place-items-center rounded-xl text-stone-500 hover:bg-stone-200"
+          className="grid size-11 shrink-0 place-items-center rounded-xl text-muted hover:bg-track"
         >
           <X className="size-7" strokeWidth={3} />
         </button>
@@ -395,18 +395,18 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
           <button
             onClick={() => setShowGrammar(true)}
             aria-label="Ściąga gramatyczna"
-            className="grid size-11 shrink-0 place-items-center rounded-xl text-violet-600 hover:bg-violet-100"
+            className="grid size-11 shrink-0 place-items-center rounded-xl text-note-ink hover:bg-note-soft"
           >
             <Lightbulb className="size-7" strokeWidth={2.5} />
           </button>
         )}
-        <div className="flex shrink-0 items-center gap-1 text-xl font-black text-bad" aria-label={`Serca: ${hearts}`}>
+        <div className="flex shrink-0 items-center gap-1 text-xl font-black text-bad-ink" aria-label={`Serca: ${hearts}`}>
           {isReview ? (
-            <RotateCcw className="size-7 text-bad" strokeWidth={3} />
+            <RotateCcw className="size-7 text-bad-ink" strokeWidth={3} />
           ) : (
             <>
               <motion.span key={hearts} initial={{ scale: 1.6 }} animate={{ scale: 1 }}>
-                <Heart className={cn("size-7", hearts > 0 ? "fill-bad" : "text-stone-400")} strokeWidth={2.5} />
+                <Heart className={cn("size-7", hearts > 0 ? "fill-bad" : "text-faint")} strokeWidth={2.5} />
               </motion.span>
               {hearts}
             </>
@@ -415,7 +415,7 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
       </header>
 
       {/* treść zadania */}
-      <main className="flex-1 px-4 pb-56 pt-2">
+      <main className="flex-1 px-4 pb-56 pt-2 lg:pt-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.key}
@@ -425,14 +425,14 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
             transition={{ duration: 0.22, ease: "easeOut" }}
           >
             {current.key.includes("#") && (
-              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-bad-soft px-3 py-1 text-sm font-black uppercase tracking-wide text-bad-dark">
+              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-bad-soft px-3 py-1 text-sm font-black text-bad-ink">
                 <RotateCcw className="size-4" strokeWidth={3} /> Poprzedni błąd
               </div>
             )}
             {ex?.regionTip && (
               <button
                 onClick={() => setRegionTip(ex.regionTip!)}
-                className="mb-3 ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-hivis bg-amber-50 px-3 text-sm font-black uppercase tracking-wide text-amber-800"
+                className="mb-3 ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-hivis bg-warn-soft px-3 text-sm font-black text-warn-ink"
               >
                 <MapPin className="size-4" strokeWidth={3} /> Uwaga na region!
               </button>
@@ -449,7 +449,7 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
               />
             )}
             {isRegional && (
-              <div className="grid min-h-[50dvh] place-items-center text-center font-bold text-stone-400">
+              <div className="grid min-h-[50dvh] place-items-center text-center font-bold text-faint">
                 <MapPin className="size-16 text-hivis" strokeWidth={2} />
               </div>
             )}
@@ -459,8 +459,8 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
 
       {/* stopka: sprawdź / informacja zwrotna */}
       {ex && ex.type !== "match" && status === "answering" && (
-        <footer className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-stone-200 bg-paper safe-bottom">
-          <div className="mx-auto max-w-xl px-4 pt-4">
+        <footer className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-paper safe-bottom">
+          <div className="mx-auto max-w-2xl px-4 pt-4">
             <Button className="w-full" disabled={!canCheck} onClick={check} variant={canCheck ? "success" : "primary"}>
               Sprawdź
             </Button>
@@ -504,13 +504,13 @@ function LessonPlayerInner({ lessonId }: { lessonId: string }) {
       <Sheet open={confirmQuit} onClose={() => setConfirmQuit(false)}>
         <div className="text-center">
           <h2 className="text-2xl font-black">Przerwać lekcję?</h2>
-          <p className="mt-2 text-lg font-semibold text-stone-600">Postęp tej lekcji przepadnie. Serca stracone w niej nie wrócą.</p>
+          <p className="mt-2 text-lg font-semibold text-soft">Postęp tej lekcji przepadnie. Serca stracone w niej nie wrócą.</p>
         </div>
         <div className="mt-6 space-y-3">
           <Button className="w-full" onClick={() => setConfirmQuit(false)}>
             Uczę się dalej
           </Button>
-          <Button variant="ghost" className="w-full text-bad" onClick={() => router.replace("/")}>
+          <Button variant="ghost" className="w-full text-bad-ink" onClick={() => router.replace("/")}>
             Przerwij
           </Button>
         </div>
@@ -580,7 +580,7 @@ function FeedbackPanel({
       role="status"
       aria-live="polite"
     >
-      <div className="mx-auto max-w-xl px-4 pt-4">
+      <div className="mx-auto max-w-2xl px-4 pt-4">
         <div className="flex items-start gap-3">
           {ok ? (
             <CircleCheck className="size-9 shrink-0 fill-white text-ok" strokeWidth={2.5} />
@@ -588,26 +588,26 @@ function FeedbackPanel({
             <CircleX className="size-9 shrink-0 fill-white text-bad" strokeWidth={2.5} />
           )}
           <div className="min-w-0 flex-1">
-            <div className={cn("text-2xl font-black", ok ? "text-ok-dark" : "text-bad-dark")}>
+            <div className={cn("text-2xl font-black", ok ? "text-ok-ink" : "text-bad-ink")}>
               {ok ? praise : "Poprawna odpowiedź:"}
             </div>
-            {!ok && answer && <div className="mt-0.5 text-lg font-extrabold text-bad-dark">{answer}</div>}
+            {!ok && answer && <div className="mt-0.5 text-lg font-extrabold text-bad-ink">{answer}</div>}
             {ok && de && ex.type !== "choice" && ex.type !== "listen" && (
-              <div className="mt-0.5 text-lg font-bold text-ok-dark">{de}</div>
+              <div className="mt-0.5 text-lg font-bold text-ok-ink">{de}</div>
             )}
             {ex.explain && (
-              <div className={cn("mt-1 font-semibold", ok ? "text-ok-dark/90" : "text-bad-dark/90")}>{ex.explain}</div>
+              <div className={cn("mt-1 font-semibold", ok ? "text-ok-ink" : "text-bad-ink")}>{ex.explain}</div>
             )}
             {ex.regionTip && (
               <button
                 onClick={() => onRegionTip(ex.regionTip!)}
-                className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-hivis bg-white px-3 text-sm font-black uppercase tracking-wide text-amber-800"
+                className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-hivis bg-surface px-3 text-sm font-black text-warn-ink"
               >
                 <MapPin className="size-4" strokeWidth={3} /> Jak mówią w regionach?
               </button>
             )}
           </div>
-          {de && <SpeakInline text={de} className="bg-white/70" />}
+          {de && <SpeakInline text={de} className="bg-surface/70" />}
         </div>
         <Button
           variant={ok ? "success" : "danger"}
@@ -647,9 +647,9 @@ function Stat({
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.25 }}
-      className={cn("overflow-hidden rounded-2xl border-2 bg-white", border)}
+      className={cn("overflow-hidden rounded-2xl border-2 bg-surface", border)}
     >
-      <div className={cn("py-1 text-xs font-black uppercase tracking-wide text-white", border.replace("border-", "bg-"))}>
+      <div className={cn("py-1 text-xs font-black", border === "border-hivis" ? "bg-hivis text-asphalt" : cn(border.replace("border-", "bg-"), "text-white"))}>
         {label}
       </div>
       <div className={cn("flex items-center justify-center gap-1 py-3 text-2xl font-black", color)}>

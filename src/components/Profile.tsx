@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Flame, GraduationCap, RotateCcw, Volume2, Zap } from "lucide-react";
+import { BookOpen, Flame, GraduationCap, Moon, RotateCcw, Sun, Volume2, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ALL_LESSONS } from "@/data/curriculum";
@@ -21,7 +21,7 @@ const TRACKS: { id: Track; label: string }[] = [
 const REGION_IDS: Region[] = ["nord", "sued", "west", "ost", "alle"];
 const GOALS = [10, 30, 50];
 
-const TOGGLES: { key: keyof Settings; label: string; desc: string }[] = [
+const TOGGLES: { key: Exclude<keyof Settings, "theme">; label: string; desc: string }[] = [
   { key: "slowAudio", label: "Tryb żółwia 🐢", desc: "Domyślnie czytaj wolniej (0.8x)" },
   { key: "autoplay", label: "Automatyczne czytanie", desc: "Lektor czyta niemieckie zdania w zadaniach" },
   { key: "sounds", label: "Dźwięki", desc: "Sygnał dobrej i złej odpowiedzi" },
@@ -42,15 +42,15 @@ export function Profile() {
       <section>
         <h1 className="text-3xl font-black">Twój postęp</h1>
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <Tile icon={Flame} value={streak} label={streak === 1 ? "dzień passy" : "dni passy"} color="text-orange-600" />
-          <Tile icon={Zap} value={s.xp} label="XP łącznie" color="text-hivis-dark" />
-          <Tile icon={GraduationCap} value={`${lessonsDone}/${ALL_LESSONS.length}`} label="lekcji" color="text-ok-dark" />
-          <Tile icon={BookOpen} value={words} label="słówek" color="text-der" />
+          <Tile icon={Flame} value={streak} label={streak === 1 ? "dzień passy" : "dni passy"} color="text-flame" />
+          <Tile icon={Zap} value={s.xp} label="XP łącznie" color="text-warn-ink" />
+          <Tile icon={GraduationCap} value={`${lessonsDone}/${ALL_LESSONS.length}`} label="lekcji" color="text-ok-ink" />
+          <Tile icon={BookOpen} value={words} label="słówek" color="text-der-ink" />
         </div>
-        <div className="mt-4 rounded-2xl border-2 border-stone-200 bg-white p-4">
+        <div className="mt-4 rounded-2xl border-2 border-line bg-surface p-4 lg:hidden">
           <div className="mb-2 flex justify-between font-black">
             <span>Cel na dziś</span>
-            <span className="text-stone-500">
+            <span className="text-muted">
               {xpToday}/{s.dailyGoal} XP
             </span>
           </div>
@@ -94,12 +94,23 @@ export function Profile() {
           </div>
         </Field>
 
-        <div className="divide-y-2 divide-stone-100 overflow-hidden rounded-2xl border-2 border-stone-200 bg-white">
+        <Field label="Wygląd">
+          <div className="grid grid-cols-2 gap-2">
+            <Chip active={s.settings.theme === "dark"} onClick={() => s.updateSettings({ theme: "dark" })}>
+              <Moon className="size-5" strokeWidth={2.5} /> Ciemny
+            </Chip>
+            <Chip active={s.settings.theme === "light"} onClick={() => s.updateSettings({ theme: "light" })}>
+              <Sun className="size-5" strokeWidth={2.5} /> Jasny
+            </Chip>
+          </div>
+        </Field>
+
+        <div className="divide-y-2 divide-line overflow-hidden rounded-2xl border-2 border-line bg-surface">
           {TOGGLES.map((t) => (
             <label key={t.key} className="flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
                 <div className="text-lg font-black">{t.label}</div>
-                <div className="text-sm font-semibold text-stone-500">{t.desc}</div>
+                <div className="text-sm font-semibold text-muted">{t.desc}</div>
               </div>
               <input
                 type="checkbox"
@@ -112,7 +123,7 @@ export function Profile() {
                 aria-hidden
                 className={cn(
                   "relative h-8 w-14 shrink-0 rounded-full transition-colors peer-focus-visible:outline-4 peer-focus-visible:outline-der",
-                  s.settings[t.key] ? "bg-ok" : "bg-stone-300",
+                  s.settings[t.key] ? "bg-ok" : "bg-line-strong",
                 )}
               >
                 <span
@@ -126,9 +137,9 @@ export function Profile() {
           ))}
         </div>
 
-        <div className="rounded-2xl border-2 border-stone-200 bg-white p-4">
+        <div className="rounded-2xl border-2 border-line bg-surface p-4">
           <div className="text-lg font-black">Lektor</div>
-          <p className="text-sm font-semibold text-stone-500">
+          <p className="text-sm font-semibold text-muted">
             Wbudowane nagrania naturalnym niemieckim głosem (Thorsten). Działają bez internetu i bez instalowania
             głosów w systemie.
           </p>
@@ -154,20 +165,20 @@ export function Profile() {
           <Button variant="secondary" onClick={() => router.push("/start")}>
             Przejdź onboarding ponownie
           </Button>
-          <Button variant="ghost" className="text-bad" onClick={() => setConfirmReset(true)}>
+          <Button variant="ghost" className="text-bad-ink" onClick={() => setConfirmReset(true)}>
             <RotateCcw className="size-5" strokeWidth={3} /> Wyzeruj postępy
           </Button>
         </div>
       </section>
 
-      <p className="pb-4 text-center text-sm font-semibold text-stone-400">
+      <p className="pb-4 text-center text-sm font-semibold text-faint">
         Postępy zapisują się w tej przeglądarce (localStorage).
       </p>
 
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)}>
         <div className="text-center">
           <h2 className="text-2xl font-black">Wyzerować wszystko?</h2>
-          <p className="mt-2 text-lg font-semibold text-stone-600">
+          <p className="mt-2 text-lg font-semibold text-soft">
             Stracisz XP, passę, ukończone lekcje i słowniczek. Tego nie da się cofnąć.
           </p>
         </div>
@@ -202,11 +213,11 @@ function Tile({
   color: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border-2 border-stone-200 bg-white p-4">
+    <div className="flex items-center gap-3 rounded-2xl border-2 border-line bg-surface p-4">
       <Icon className={cn("size-8 shrink-0", color)} strokeWidth={2.5} />
       <div>
         <div className="text-2xl font-black leading-none">{value}</div>
-        <div className="text-sm font-bold text-stone-500">{label}</div>
+        <div className="text-sm font-bold text-muted">{label}</div>
       </div>
     </div>
   );
@@ -215,7 +226,7 @@ function Tile({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="mb-2 text-sm font-black uppercase tracking-wider text-stone-500">{label}</div>
+      <div className="mb-2 text-sm font-black text-muted">{label}</div>
       {children}
     </div>
   );
@@ -239,7 +250,7 @@ function Chip({
       aria-pressed={active}
       className={cn(
         "btn-3d flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 px-2 text-base font-black",
-        active ? "border-der bg-der-soft text-der" : "border-stone-300 bg-white text-stone-700",
+        active ? "border-der bg-der-soft text-der-ink" : "border-line-strong bg-surface text-soft",
         className,
       )}
     >

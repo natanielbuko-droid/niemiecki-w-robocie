@@ -39,7 +39,7 @@ export function SpeakButtons({
             e.stopPropagation();
             setMissing(false);
           }}
-          className="absolute left-0 top-full z-30 mt-2 w-72 rounded-xl bg-asphalt p-3 text-left text-sm font-bold leading-snug text-white shadow-lg"
+          className="absolute left-0 top-full z-30 mt-2 w-72 rounded-xl bg-ink p-3 text-left text-sm font-bold leading-snug text-paper shadow-lg"
         >
           Brak niemieckiego głosu w systemie. {voiceInstallHint()}
         </button>
@@ -71,7 +71,7 @@ export function SpeakButtons({
           aria-label="Odsłuchaj wolniej (żółw)"
           title="Wolniej (0.8x)"
           className={cn(
-            "btn-3d grid place-items-center rounded-2xl border-sky-300 bg-sky-100 text-der",
+            "btn-3d grid place-items-center rounded-2xl border-der bg-der-soft text-der-ink",
             big ? "size-12" : "size-11",
             playing === "slow" && "brightness-95",
           )}
@@ -95,7 +95,7 @@ export function SpeakInline({ text, className }: { text: string; className?: str
         speak(text, { slow });
       }}
       aria-label={`Odsłuchaj: ${text}`}
-      className={cn("grid size-11 shrink-0 place-items-center rounded-xl text-der hover:bg-der-soft", className)}
+      className={cn("grid size-11 shrink-0 place-items-center rounded-xl text-der-ink hover:bg-der-soft", className)}
     >
       <Volume2 className="size-5" strokeWidth={2.5} />
     </button>

@@ -21,7 +21,7 @@ export function HintSentence({
   const words = text.split(/(\s+)/);
 
   return (
-    <p className={cn("text-2xl font-extrabold leading-relaxed text-asphalt", className)}>
+    <p className={cn("text-2xl font-extrabold leading-relaxed text-ink", className)}>
       {words.map((w, i) => {
         if (/^\s+$/.test(w)) return <span key={i}>{w}</span>;
         if (w.includes("___")) {
@@ -29,7 +29,7 @@ export function HintSentence({
           return (
             <span key={i}>
               {before}
-              <span className="mx-1 inline-block min-w-20 border-b-4 border-stone-400 px-1 text-center">
+              <span className="mx-1 inline-block min-w-20 border-b-4 border-line-strong px-1 text-center">
                 {gap ?? " "}
               </span>
               {after}
@@ -48,7 +48,7 @@ export function HintSentence({
             <button
               type="button"
               onClick={() => setOpen((o) => (o === i ? null : i))}
-              className="cursor-help border-b-2 border-dashed border-stone-400 hover:border-der hover:text-der"
+              className="cursor-help border-b-2 border-dashed border-line-strong hover:border-der hover:text-der-ink"
             >
               {w}
             </button>
@@ -60,10 +60,10 @@ export function HintSentence({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-60 -translate-x-1/2 rounded-xl bg-asphalt px-3 py-2 text-center text-base font-bold leading-snug text-white shadow-lg"
+                  className="absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-60 -translate-x-1/2 rounded-xl bg-ink px-3 py-2 text-center text-base font-bold leading-snug text-paper shadow-lg"
                 >
                   {hint}
-                  <span className="absolute left-1/2 top-full -translate-x-1/2 border-8 border-transparent border-t-asphalt" />
+                  <span className="absolute left-1/2 top-full -translate-x-1/2 border-8 border-transparent border-t-ink" />
                 </motion.span>
               )}
             </AnimatePresence>

@@ -1,49 +1,159 @@
 @import "tailwindcss";
 
+/* motyw ustawia atrybut data-theme na <html> (patrz lib/theme.ts) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 
-  /* rodzajniki */
-  --color-der: #1d6fe0;
-  --color-der-soft: #e3eefc;
-  --color-die: #dc2f3a;
-  --color-die-soft: #fde6e7;
-  --color-das: #16a34a;
-  --color-das-soft: #dcf5e4;
-
-  /* marka: kamizelka odblaskowa + asfalt */
+  /* stałe – takie same w obu motywach */
+  --color-asphalt: #1a2029;
   --color-hivis: #ffb800;
-  --color-hivis-dark: #d99a00;
-  --color-asphalt: #1f2937;
-  --color-ok: #22a447;
-  --color-ok-dark: #17803a;
-  --color-ok-soft: #dff5e5;
-  --color-bad: #e5383b;
-  --color-bad-dark: #b81f22;
-  --color-bad-soft: #fde4e4;
-  --color-paper: #f6f5f1;
+  --color-hivis-dark: #c98f00;
+  --color-der: #1d6fe0;
+  --color-der-dark: #1553ab;
+  --color-die: #d42a36;
+  --color-das: #15803d;
+  --color-ok: #1b8a3c;
+  --color-ok-dark: #12632a;
+  --color-bad: #d92d31;
+  --color-bad-dark: #9f1c20;
+}
+
+/* kolory zależne od motywu: *-soft = tło, *-ink = tekst na tym tle */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-track: var(--track);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-flame: var(--flame);
+  --color-road: var(--road);
+  --color-road-line: var(--road-line);
+  --color-der-soft: var(--der-soft);
+  --color-der-ink: var(--der-ink);
+  --color-die-soft: var(--die-soft);
+  --color-die-ink: var(--die-ink);
+  --color-das-soft: var(--das-soft);
+  --color-das-ink: var(--das-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-ink: var(--ok-ink);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-note-soft: var(--note-soft);
+  --color-note-ink: var(--note-ink);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #eceef2;
+  --track: #dde1e7;
+  --line: #dde1e7;
+  --line-strong: #c3c9d3;
+  --ink: #1a2029;
+  --soft: #444d5b;
+  --muted: #5b6473;
+  --faint: #6b7483;
+  --flame: #c2410c;
+  --road: #c9ced7;
+  --road-line: #ffffff;
+  --der-soft: #e3eefc;
+  --der-ink: #1557b8;
+  --die-soft: #fde6e7;
+  --die-ink: #b91c28;
+  --das-soft: #dcf5e4;
+  --das-ink: #146c35;
+  --ok-soft: #dff5e5;
+  --ok-ink: #12632a;
+  --bad-soft: #fde4e4;
+  --bad-ink: #a51d21;
+  --warn-soft: #fff1cc;
+  --warn-ink: #7a5200;
+  --note-soft: #efe9fe;
+  --note-ink: #5b2fc0;
+}
+
+/* nocna zmiana: asfalt + kamizelka odblaskowa */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #11151b;
+  --surface: #1a2029;
+  --surface-2: #242c38;
+  --track: #2d3745;
+  --line: #2d3745;
+  --line-strong: #435063;
+  --ink: #f2f4f7;
+  --soft: #c9d0da;
+  --muted: #a3adbb;
+  --faint: #8c97a7;
+  --flame: #ff8a3d;
+  --road: #2a323e;
+  --road-line: #566377;
+  --der-soft: #17304f;
+  --der-ink: #82b7ff;
+  --die-soft: #47202a;
+  --die-ink: #ff99a0;
+  --das-soft: #173a28;
+  --das-ink: #74dc9b;
+  --ok-soft: #143521;
+  --ok-ink: #7be09d;
+  --bad-soft: #421e23;
+  --bad-ink: #ff9d9f;
+  --warn-soft: #3a2e10;
+  --warn-ink: #ffcd4d;
+  --note-soft: #2c2548;
+  --note-ink: #c1adff;
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
+  background: var(--paper);
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-asphalt);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
 }
 
-/* duże, „wciskane” przyciski w stylu 3D */
+::selection {
+  background: var(--color-hivis);
+  color: var(--color-asphalt);
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--der-ink);
+  outline-offset: 2px;
+}
+
+/* dyskretny pasek przewijania w oknie na komputerze */
+@media (hover: hover) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* duże, „wciskane” przyciski */
 @utility btn-3d {
   border-bottom-width: 4px;
   transition:
     transform 80ms ease,
     border-bottom-width 80ms ease,
+    background-color 120ms ease,
     filter 120ms ease;
   &:active:not(:disabled) {
-    transform: translateY(3px);
-    border-bottom-width: 1px;
+    transform: translateY(2px);
+    border-bottom-width: 2px;
   }
 }
 

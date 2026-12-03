@@ -6,6 +6,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { Region, Track } from "@/data/types";
 import { dayKey, yesterdayKey } from "./utils";
 import { progressStorage } from "./storage";
+import type { Theme } from "./theme";
 
 export const MAX_HEARTS = 5;
 /** co ile minut odnawia się jedno serce */
@@ -32,6 +33,8 @@ export interface Settings {
   autoplay: boolean;
   /** wszystkie lekcje odblokowane (dla osób, które już coś umieją) */
   unlockAll: boolean;
+  /** wygląd aplikacji */
+  theme: Theme;
 }
 
 interface State {
@@ -80,7 +83,7 @@ const initial: State = {
   heartsUpdatedAt: 0,
   completed: {},
   mistakes: [],
-  settings: { slowAudio: false, sounds: true, autoplay: true, unlockAll: false },
+  settings: { slowAudio: false, sounds: true, autoplay: true, unlockAll: false, theme: "dark" },
 };
 
 function addXp(s: State, amount: number): Pick<State, "xp" | "dailyXp" | "streak" | "lastActiveDate"> {
@@ -135,12 +138,18 @@ export const useApp = create<State & Actions>()(
         }),
       finishReview: (xp) =>
         set((s) => ({ ...addXp(s, xp), hearts: MAX_HEARTS, heartsUpdatedAt: Date.now() })),
-      resetProgress: () => set({ ...initial }),
+      // motyw to wygoda, nie postęp – zostaje po wyzerowaniu
+      resetProgress: () => set((s) => ({ ...initial, settings: { ...initial.settings, theme: s.settings.theme } })),
     }),
     {
       name: "niemiecki-w-robocie",
       version: 1,
       storage: createJSONStorage(() => progressStorage),
+      // zapisy ze starszych wersji nie mają nowych ustawień – uzupełnij je domyślnymi
+      merge: (saved, current) => {
+        const s = (saved ?? {}) as Partial<State>;
+        return { ...current, ...s, settings: { ...current.settings, ...s.settings } };
+      },
     },
   ),
 );

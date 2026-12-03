@@ -1,6 +1,6 @@
 {
   "name": "niemiecki-w-robocie",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -77,7 +77,19 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "Niemiecki w robocie"
+      "shortcutName": "Niemiecki w robocie",
+      "language": "1045",
+      "installerLanguages": [
+        "pl_PL"
+      ],
+      "uninstallDisplayName": "Niemiecki w robocie",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp"
     }
   }
 }

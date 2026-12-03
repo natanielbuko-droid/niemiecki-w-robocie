@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
+import { InlineScript } from "@/components/InlineScript";
+import { ThemeSync } from "@/components/ThemeSync";
+import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffb800",
+  themeColor: THEME_COLOR.dark,
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -24,8 +27,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${nunito.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html lang="pl" data-theme="dark" suppressHydrationWarning className={`${nunito.variable} h-full antialiased`}>
+      <head>
+        <InlineScript html={THEME_SCRIPT} />
+      </head>
+      <body className="min-h-full">
+        <ThemeSync />
+        {children}
+      </body>
     </html>
   );
 }

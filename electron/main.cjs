@@ -1,7 +1,8 @@
 // Wersja desktopowa (Windows .exe) – Electron serwuje statyczny eksport Next.js z folderu `out/`
 // przez własny protokół app://, dzięki czemu adres (a więc localStorage z postępami) jest stały.
-const { app, BrowserWindow, protocol, shell } = require("electron");
+const { app, BrowserWindow, nativeTheme, protocol, screen, shell } = require("electron");
 const fs = require("node:fs/promises");
+const { readFileSync, writeFileSync } = require("node:fs");
 const path = require("node:path");
 
 const OUT_DIR = path.join(__dirname, "..", "out");
@@ -42,14 +43,34 @@ async function readStatic(urlPath) {
   }
 }
 
+/* ---------------------------------------------------------------- rozmiar i położenie okna */
+
+const windowFile = () => path.join(app.getPath("userData"), "window.json");
+const DEFAULT_BOUNDS = { width: 1180, height: 840 };
+
+function loadWindowState() {
+  try {
+    const s = JSON.parse(readFileSync(windowFile(), "utf8"));
+    const { x, y, width, height } = s.bounds;
+    if (![x, y, width, height].every(Number.isFinite)) throw new Error("uszkodzony zapis");
+    // okno mogło zostać na monitorze, którego już nie ma
+    const a = screen.getDisplayMatching(s.bounds).workArea;
+    const visible = x < a.x + a.width - 80 && x + width > a.x + 80 && y >= a.y - 10 && y < a.y + a.height - 80;
+    return { bounds: visible ? s.bounds : DEFAULT_BOUNDS, maximized: !!s.maximized };
+  } catch {
+    return { bounds: DEFAULT_BOUNDS, maximized: false };
+  }
+}
+
 function createWindow() {
+  const state = loadWindowState();
   const win = new BrowserWindow({
-    width: 1100,
-    height: 820,
+    ...state.bounds,
+    show: false,
     minWidth: 360,
     minHeight: 560,
     title: "Niemiecki w robocie",
-    backgroundColor: "#f6f5f1",
+    backgroundColor: "#11151b",
     autoHideMenuBar: true,
     icon: path.join(__dirname, "..", "build", "icon.png"),
     webPreferences: { contextIsolation: true, sandbox: true, autoplayPolicy: "no-user-gesture-required" },
@@ -67,8 +88,28 @@ function createWindow() {
     }
   });
 
+  // okno pojawia się od razu z treścią, bez pustego prostokąta
+  win.once("ready-to-show", () => {
+    if (state.maximized) win.maximize();
+    win.show();
+  });
+  win.on("close", () => {
+    try {
+      writeFileSync(windowFile(), JSON.stringify({ bounds: win.getNormalBounds(), maximized: win.isMaximized() }));
+    } catch {
+      /* brak zapisu nie może blokować zamknięcia */
+    }
+  });
+
+  // pasek tytułu idzie za motywem aplikacji (meta theme-color z ThemeSync)
+  win.webContents.on("did-change-theme-color", (_e, color) => {
+    nativeTheme.themeSource = color?.toLowerCase().startsWith("#f3f4f6") ? "light" : "dark";
+  });
+
   win.loadURL(`${ORIGIN}/`);
 }
+
+nativeTheme.themeSource = "dark";
 
 app.whenReady().then(() => {
   protocol.handle("app", async (request) => {

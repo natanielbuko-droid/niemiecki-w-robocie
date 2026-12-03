@@ -29,6 +29,8 @@ npm run desktop      # podgląd wersji desktopowej bez pakowania
 
 ## Co jest w środku
 
+- **Ciemny i jasny motyw** – domyślnie ciemny; przełącznik w menu bocznym i w Profilu. Kolory obu motywów są w `src/app/globals.css`.
+- **Układ na komputer i telefon** – na szerokim ekranie menu boczne i panel postępów, na telefonie pasek na dole.
 - **Onboarding** – wybór ścieżki (Transport / Budowlanka / Mix), regionu pracy (Północ, Bawaria, NRW, Wschód, całe Niemcy) i dziennego celu XP.
 - **Mapa lekcji** – 4 jednostki × 4 lekcje (16 lekcji, ponad 170 zadań). Kolejność jednostek zależy od wybranej branży; jednostka z „obcej” branży jest oznaczona jako dodatkowa.
   1. Pierwszy dzień na robocie – powitania, przedstawianie się, liczby, godziny, pytanie o drogę

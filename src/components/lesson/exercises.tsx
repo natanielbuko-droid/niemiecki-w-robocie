@@ -25,7 +25,7 @@ import type { Status } from "@/lib/exerciseLogic";
 function Heading({ icon: Icon, children }: { icon: typeof Ear; children: React.ReactNode }) {
   return (
     <h2 className="flex items-start gap-2 text-2xl font-black leading-tight">
-      <Icon className="mt-0.5 size-7 shrink-0 text-der" strokeWidth={2.5} />
+      <Icon className="mt-0.5 size-7 shrink-0 text-der-ink" strokeWidth={2.5} />
       <span>{children}</span>
     </h2>
   );
@@ -72,18 +72,18 @@ function OptionList({
             className={cn(
               "btn-3d flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-lg font-bold",
               showCorrect
-                ? "border-ok bg-ok-soft text-ok-dark"
+                ? "border-ok bg-ok-soft text-ok-ink"
                 : showWrong
-                  ? "border-bad bg-bad-soft text-bad-dark"
+                  ? "border-bad bg-bad-soft text-bad-ink"
                   : selected
-                    ? "border-der bg-der-soft text-der"
-                    : "border-stone-300 bg-white hover:bg-stone-50",
+                    ? "border-der bg-der-soft text-der-ink"
+                    : "border-line-strong bg-surface hover:bg-surface-2",
             )}
           >
             <span
               className={cn(
                 "grid size-8 shrink-0 place-items-center rounded-lg border-2 text-sm font-black",
-                selected ? "border-current" : "border-stone-300 text-stone-400",
+                selected ? "border-current" : "border-line-strong text-faint",
               )}
             >
               {pos + 1}
@@ -103,7 +103,7 @@ export function ChoiceView({ ex, value, onChange, status }: ViewProps<ChoiceExer
     <div className="space-y-6">
       <Heading icon={Languages}>{ex.prompt}</Heading>
       {ex.sentence && (
-        <div className="flex items-start gap-3 rounded-3xl border-2 border-stone-200 bg-white p-4">
+        <div className="flex items-start gap-3 rounded-3xl border-2 border-line bg-surface p-4">
           <SpeakButtons text={ex.sentence} size="sm" />
           <HintSentence text={ex.sentence} className="flex-1 text-xl" />
         </div>
@@ -117,9 +117,9 @@ export function ListenView({ ex, value, onChange, status }: ViewProps<ListenExer
   return (
     <div className="space-y-6">
       <Heading icon={Ear}>Posłuchaj i wybierz znaczenie</Heading>
-      <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-stone-200 bg-white p-5">
+      <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-line bg-surface p-5">
         <SpeakButtons text={ex.audio} />
-        <p className={cn("text-center text-lg font-extrabold", status === "answering" ? "text-stone-300" : "text-asphalt")}>
+        <p className={cn("text-center text-lg font-extrabold", status === "answering" ? "text-faint" : "text-ink")}>
           {status === "answering" ? "🔊 Słuchaj uważnie (żółw = wolniej)" : ex.audio}
         </p>
       </div>
@@ -135,7 +135,7 @@ export function FillView({ ex, value, onChange, status }: ViewProps<FillExercise
   return (
     <div className="space-y-6">
       <Heading icon={Puzzle}>Uzupełnij lukę</Heading>
-      <div className="space-y-2 rounded-3xl border-2 border-stone-200 bg-white p-5">
+      <div className="space-y-2 rounded-3xl border-2 border-line bg-surface p-5">
         <HintSentence
           text={ex.sentence}
           gap={
@@ -145,7 +145,7 @@ export function FillView({ ex, value, onChange, status }: ViewProps<FillExercise
                 initial={{ y: 8, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 className={cn(
-                  status === "correct" ? "text-ok-dark" : status === "wrong" ? "text-bad-dark line-through" : "text-der",
+                  status === "correct" ? "text-ok-ink" : status === "wrong" ? "text-bad-ink line-through" : "text-der-ink",
                 )}
               >
                 {chosen}
@@ -153,7 +153,7 @@ export function FillView({ ex, value, onChange, status }: ViewProps<FillExercise
             ) : undefined
           }
         />
-        <p className="text-lg font-semibold text-stone-500">{ex.pl}</p>
+        <p className="text-lg font-semibold text-muted">{ex.pl}</p>
       </div>
       <div className="flex flex-wrap justify-center gap-3" data-options>
         {order.map((i) => (
@@ -169,10 +169,10 @@ export function FillView({ ex, value, onChange, status }: ViewProps<FillExercise
             className={cn(
               "btn-3d min-h-14 min-w-24 rounded-2xl border-2 px-5 text-xl font-extrabold",
               locked && i === ex.answer
-                ? "border-ok bg-ok-soft text-ok-dark"
+                ? "border-ok bg-ok-soft text-ok-ink"
                 : value === i
-                  ? "border-der bg-der-soft text-der"
-                  : "border-stone-300 bg-white hover:bg-stone-50",
+                  ? "border-der bg-der-soft text-der-ink"
+                  : "border-line-strong bg-surface hover:bg-surface-2",
             )}
           >
             {ex.options[i]}
@@ -189,7 +189,7 @@ export function GenderView({ ex, value, onChange, status }: ViewProps<GenderExer
   return (
     <div className="space-y-6">
       <Heading icon={Puzzle}>Wybierz rodzajnik</Heading>
-      <div className="flex flex-col items-center gap-2 rounded-3xl border-2 border-stone-200 bg-white p-6 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-3xl border-2 border-line bg-surface p-6 text-center">
         {ex.sentence ? (
           <HintSentence
             text={ex.sentence}
@@ -201,7 +201,7 @@ export function GenderView({ ex, value, onChange, status }: ViewProps<GenderExer
             {ex.word}
           </div>
         )}
-        <div className="text-lg font-semibold text-stone-500">
+        <div className="text-lg font-semibold text-muted">
           {ex.sentence ? `${ex.word} – ${ex.pl}` : ex.pl}
         </div>
       </div>
@@ -222,13 +222,13 @@ export function GenderView({ ex, value, onChange, status }: ViewProps<GenderExer
               }}
               className={cn(
                 "btn-3d flex min-h-24 flex-col items-center justify-center rounded-3xl border-2 text-3xl font-black",
-                selected ? cn(st.bg, st.border, "text-white") : cn("bg-white", st.border, st.text),
+                selected ? cn(st.bg, st.border, "text-white") : cn("bg-surface", st.border, st.text),
                 dim && !selected && "opacity-40",
                 locked && g === ex.answer && "ring-4 ring-ok",
               )}
             >
               {g}
-              <span className={cn("text-xs font-extrabold uppercase", selected ? "text-white/80" : "text-stone-400")}>
+              <span className={cn("text-xs font-extrabold", selected ? "text-white/80" : "text-faint")}>
                 {st.label}
               </span>
             </motion.button>
@@ -262,14 +262,14 @@ export function WordBankView({
   return (
     <div className="space-y-6">
       <Heading icon={Shuffle}>Ułóż zdanie po niemiecku</Heading>
-      <div className="relative rounded-3xl border-2 border-stone-200 bg-white p-4 text-xl font-extrabold">
+      <div className="relative rounded-3xl border-2 border-line bg-surface p-4 text-xl font-extrabold">
         „{ex.pl}”
       </div>
 
       <div
         className={cn(
-          "flex min-h-32 flex-wrap content-start gap-2 rounded-2xl border-b-2 border-t-2 border-dashed py-3",
-          status === "correct" ? "border-ok" : status === "wrong" ? "border-bad" : "border-stone-300",
+          "flex min-h-32 flex-wrap content-start gap-2 rounded-2xl border-2 bg-surface-2 p-3",
+          status === "correct" ? "border-ok" : status === "wrong" ? "border-bad" : "border-transparent",
         )}
         aria-label="Twoja odpowiedź"
       >
@@ -280,7 +280,7 @@ export function WordBankView({
             key={id}
             type="button"
             onClick={() => toggle(id)}
-            className="btn-3d min-h-12 rounded-xl border-2 border-stone-300 bg-white px-3 text-xl font-bold"
+            className="btn-3d min-h-12 rounded-xl border-2 border-line-strong bg-surface px-3 text-xl font-bold"
           >
             {tiles[id]}
           </motion.button>
@@ -292,7 +292,7 @@ export function WordBankView({
           chosen.includes(id) ? (
             <span
               key={id}
-              className="min-h-12 rounded-xl bg-stone-200 px-3 text-xl font-bold text-transparent"
+              className="min-h-12 rounded-xl bg-track px-3 text-xl font-bold text-transparent"
               aria-hidden
             >
               {t}
@@ -305,7 +305,7 @@ export function WordBankView({
               type="button"
               disabled={locked}
               onClick={() => toggle(id)}
-              className="btn-3d min-h-12 rounded-xl border-2 border-stone-300 bg-white px-3 text-xl font-bold hover:bg-stone-50"
+              className="btn-3d min-h-12 rounded-xl border-2 border-line-strong bg-surface px-3 text-xl font-bold hover:bg-surface-2"
             >
               {t}
             </motion.button>
@@ -365,12 +365,12 @@ export function MatchView({ ex, onDone }: { ex: MatchExercise; onDone: (mistakes
     return cn(
       "btn-3d flex min-h-16 w-full items-center justify-center rounded-2xl border-2 px-2 py-2 text-center text-base font-extrabold leading-tight sm:text-lg",
       isMatched
-        ? "border-stone-200 bg-stone-100 text-stone-300"
+        ? "border-line bg-surface-2 text-faint"
         : isWrong
-          ? "border-bad bg-bad-soft text-bad-dark"
+          ? "border-bad bg-bad-soft text-bad-ink"
           : isSel
-            ? "border-der bg-der-soft text-der"
-            : "border-stone-300 bg-white hover:bg-stone-50",
+            ? "border-der bg-der-soft text-der-ink"
+            : "border-line-strong bg-surface hover:bg-surface-2",
     );
   };
 

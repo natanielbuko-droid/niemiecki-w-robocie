@@ -10,7 +10,7 @@ import type { Region, Track } from "@/data/types";
 import { speak } from "@/lib/speech";
 import { useApp, useHydrated } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { LoadingScreen } from "./AppShell";
+import { LoadingScreen, Logo } from "./AppShell";
 import { Button, ProgressBar } from "./ui";
 
 const TRACKS: { id: Track; title: string; desc: string; icon: typeof Truck; color: string }[] = [
@@ -19,21 +19,21 @@ const TRACKS: { id: Track; title: string; desc: string; icon: typeof Truck; colo
     title: "Kierowca / Transport",
     desc: "C+E, spedycja, magazyn: rampa, CMR, czas pracy, kontrola BAG",
     icon: Truck,
-    color: "bg-amber-500 border-amber-700",
+    color: "bg-hivis border-hivis-dark text-asphalt",
   },
   {
     id: "bau",
     title: "Budowlanka",
     desc: "Plac budowy: narzędzia, BHP, polecenia majstra, materiały",
     icon: HardHat,
-    color: "bg-orange-600 border-orange-800",
+    color: "bg-orange-700 border-orange-900 text-white",
   },
   {
     id: "mix",
     title: "Obie branże (Mix)",
     desc: "Wszystkiego po trochu – transport i budowa",
     icon: Shuffle,
-    color: "bg-sky-500 border-sky-700",
+    color: "bg-der border-der-dark text-white",
   },
 ];
 
@@ -83,7 +83,7 @@ export function Onboarding() {
           <button
             onClick={() => go(step - 1)}
             aria-label="Wstecz"
-            className="grid size-11 place-items-center rounded-xl text-stone-500 hover:bg-stone-200"
+            className="grid size-11 place-items-center rounded-xl text-muted hover:bg-track"
           >
             <ChevronLeft className="size-7" strokeWidth={3} />
           </button>
@@ -108,21 +108,19 @@ export function Onboarding() {
                   initial={{ scale: 0.6, rotate: -8 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 200, damping: 12 }}
-                  className="btn-3d grid size-28 place-items-center rounded-[2rem] border-hivis-dark bg-hivis text-5xl"
-                  aria-hidden
-                >
-                  🦺
+                  >
+                  <Logo className="size-28 rounded-3xl text-4xl" />
                 </motion.div>
                 <h1 className="mt-6 text-4xl font-black leading-tight">Niemiecki w robocie</h1>
-                <p className="mt-3 max-w-sm text-xl font-bold text-stone-600">
+                <p className="mt-3 max-w-sm text-xl font-bold text-soft">
                   Niemiecki od zera do A2 – dla kierowców, magazynu i budowy. Krótkie lekcje na przerwę, prawdziwe
                   sytuacje z rampy i placu.
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-extrabold">
-                  <span className="rounded-full bg-der-soft px-3 py-1 text-der">der</span>
-                  <span className="rounded-full bg-die-soft px-3 py-1 text-die">die</span>
-                  <span className="rounded-full bg-das-soft px-3 py-1 text-das">das</span>
-                  <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-800">Moin · Servus · Tach</span>
+                  <span className="rounded-full bg-der-soft px-3 py-1 text-der-ink">der</span>
+                  <span className="rounded-full bg-die-soft px-3 py-1 text-die-ink">die</span>
+                  <span className="rounded-full bg-das-soft px-3 py-1 text-das-ink">das</span>
+                  <span className="rounded-full bg-warn-soft px-3 py-1 text-warn-ink">Moin · Servus · Tach</span>
                 </div>
               </div>
             )}
@@ -130,16 +128,16 @@ export function Onboarding() {
             {step === 1 && (
               <div>
                 <h2 className="text-3xl font-black leading-tight">Gdzie pracujesz?</h2>
-                <p className="mt-1 text-lg font-semibold text-stone-600">Dobierzemy kolejność lekcji i słówka.</p>
+                <p className="mt-1 text-lg font-semibold text-soft">Dobierzemy kolejność lekcji i słówka.</p>
                 <div className="mt-5 space-y-3">
                   {TRACKS.map((o) => (
                     <Choice key={o.id} active={t === o.id} onClick={() => setTrack(o.id)}>
-                      <span className={cn("btn-3d grid size-14 shrink-0 place-items-center rounded-2xl text-white", o.color)}>
+                      <span className={cn("btn-3d grid size-14 shrink-0 place-items-center rounded-2xl", o.color)}>
                         <o.icon className="size-8" strokeWidth={2.5} />
                       </span>
                       <span className="min-w-0 text-left">
                         <span className="block text-xl font-black">{o.title}</span>
-                        <span className="block font-semibold text-stone-600">{o.desc}</span>
+                        <span className="block font-semibold text-soft">{o.desc}</span>
                       </span>
                     </Choice>
                   ))}
@@ -150,7 +148,7 @@ export function Onboarding() {
             {step === 2 && (
               <div>
                 <h2 className="text-3xl font-black leading-tight">W jakim regionie pracujesz?</h2>
-                <p className="mt-1 text-lg font-semibold text-stone-600">
+                <p className="mt-1 text-lg font-semibold text-soft">
                   Niemiecki brzmi inaczej w Hamburgu, a inaczej w Monachium. Pokażemy Ci lokalne słowa.
                 </p>
                 <div className="mt-5 space-y-3">
@@ -165,14 +163,14 @@ export function Onboarding() {
                           speak(hello);
                         }}
                       >
-                        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-stone-100 text-3xl" aria-hidden>
+                        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-surface-2 text-3xl" aria-hidden>
                           {VARIANT_FLAGS[id === "alle" ? "std" : id]}
                         </span>
                         <span className="min-w-0 flex-1 text-left">
                           <span className="block text-xl font-black">{REGIONS[id].label}</span>
-                          <span className="block text-sm font-semibold text-stone-600">{REGIONS[id].desc}</span>
+                          <span className="block text-sm font-semibold text-soft">{REGIONS[id].desc}</span>
                         </span>
-                        <span className="shrink-0 rounded-xl bg-amber-100 px-2 py-1 text-sm font-black text-amber-800">
+                        <span className="shrink-0 rounded-xl bg-warn-soft px-2 py-1 text-sm font-black text-warn-ink">
                           „{hello}!”
                         </span>
                       </Choice>
@@ -185,18 +183,18 @@ export function Onboarding() {
             {step === 3 && (
               <div>
                 <h2 className="text-3xl font-black leading-tight">Ile chcesz się uczyć dziennie?</h2>
-                <p className="mt-1 text-lg font-semibold text-stone-600">Cel możesz zmienić w każdej chwili w Profilu.</p>
+                <p className="mt-1 text-lg font-semibold text-soft">Cel możesz zmienić w każdej chwili w Profilu.</p>
                 <div className="mt-5 space-y-3">
                   {GOALS.map((o) => (
                     <Choice key={o.xp} active={g === o.xp} onClick={() => setGoal(o.xp)}>
-                      <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700">
+                      <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-warn-soft text-warn-ink">
                         <o.icon className="size-8" strokeWidth={2.5} />
                       </span>
                       <span className="min-w-0 flex-1 text-left">
                         <span className="block text-xl font-black">{o.title}</span>
-                        <span className="block font-semibold text-stone-600">{o.desc}</span>
+                        <span className="block font-semibold text-soft">{o.desc}</span>
                       </span>
-                      <span className="shrink-0 text-lg font-black text-stone-500">{o.xp} XP</span>
+                      <span className="shrink-0 text-lg font-black text-muted">{o.xp} XP</span>
                     </Choice>
                   ))}
                 </div>
@@ -228,7 +226,7 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
       aria-pressed={active}
       className={cn(
         "btn-3d flex w-full items-center gap-4 rounded-3xl border-2 p-4",
-        active ? "border-der bg-der-soft" : "border-stone-300 bg-white hover:bg-stone-50",
+        active ? "border-der bg-der-soft" : "border-line-strong bg-surface hover:bg-surface-2",
       )}
     >
       {children}

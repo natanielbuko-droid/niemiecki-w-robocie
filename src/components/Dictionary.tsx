@@ -60,11 +60,11 @@ export function Dictionary() {
   return (
     <div className="pt-4">
       <h1 className="text-3xl font-black">Słowniczek branżowy</h1>
-      <p className="mt-1 font-semibold text-stone-600">
-        Poznane słówka: <strong className="text-asphalt">{learnedCount}</strong> / {VOCABULARY.length}
+      <p className="mt-1 font-semibold text-soft">
+        Poznane słówka: <strong className="text-ink">{learnedCount}</strong> / {VOCABULARY.length}
       </p>
 
-      <div className="mt-4 grid grid-cols-2 gap-1 rounded-2xl bg-stone-200 p-1" role="tablist">
+      <div className="mt-4 grid grid-cols-2 gap-1 rounded-2xl bg-track p-1" role="tablist">
         {(
           [
             ["words", "Słówka", BookOpen],
@@ -78,7 +78,7 @@ export function Dictionary() {
             onClick={() => setTab(id)}
             className={cn(
               "flex min-h-12 items-center justify-center gap-2 rounded-xl text-base font-black",
-              tab === id ? "bg-white text-asphalt shadow" : "text-stone-500",
+              tab === id ? "bg-surface text-ink shadow" : "text-muted",
             )}
           >
             <Icon className="size-5" strokeWidth={2.5} /> {label}
@@ -89,12 +89,12 @@ export function Dictionary() {
       {tab === "words" ? (
         <>
           <label className="relative mt-4 block">
-            <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-stone-400" strokeWidth={2.5} />
+            <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-faint" strokeWidth={2.5} />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Szukaj po niemiecku lub po polsku…"
-              className="min-h-14 w-full rounded-2xl border-2 border-stone-300 bg-white pl-12 pr-4 text-lg font-bold outline-none placeholder:text-stone-400 focus:border-der"
+              className="min-h-14 w-full rounded-2xl border-2 border-line-strong bg-surface pl-12 pr-4 text-lg font-bold outline-none placeholder:text-faint focus:border-der"
             />
           </label>
 
@@ -105,7 +105,7 @@ export function Dictionary() {
                 onClick={() => setSector(s.id)}
                 className={cn(
                   "min-h-11 shrink-0 rounded-full border-2 px-4 text-sm font-black",
-                  sector === s.id ? "border-der bg-der-soft text-der" : "border-stone-300 bg-white text-stone-600",
+                  sector === s.id ? "border-der bg-der-soft text-der-ink" : "border-line-strong bg-surface text-soft",
                 )}
               >
                 {s.label}
@@ -114,7 +114,7 @@ export function Dictionary() {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 font-bold text-stone-600">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 font-bold text-soft">
               <input
                 type="checkbox"
                 checked={onlyLearned}
@@ -133,9 +133,9 @@ export function Dictionary() {
           </div>
 
           {grouped.length === 0 ? (
-            <div className="mt-8 rounded-3xl border-2 border-dashed border-stone-300 p-8 text-center">
-              <BookOpen className="mx-auto size-12 text-stone-300" strokeWidth={2} />
-              <p className="mt-3 text-lg font-bold text-stone-500">
+            <div className="mt-8 rounded-3xl border-2 border-dashed border-line-strong p-8 text-center">
+              <BookOpen className="mx-auto size-12 text-faint" strokeWidth={2} />
+              <p className="mt-3 text-lg font-bold text-muted">
                 {onlyLearned && learnedCount === 0
                   ? "Ukończ pierwszą lekcję – słówka pojawią się tutaj."
                   : "Nic nie znaleziono."}
@@ -149,7 +149,7 @@ export function Dictionary() {
                 </Link>
               ) : (
                 onlyLearned && (
-                  <button onClick={() => setOnlyLearned(false)} className="mt-3 font-black text-der underline">
+                  <button onClick={() => setOnlyLearned(false)} className="mt-3 font-black text-der-ink underline">
                     Szukaj we wszystkich słówkach
                   </button>
                 )
@@ -158,7 +158,7 @@ export function Dictionary() {
           ) : (
             grouped.map((g) => (
               <section key={g.sector} className="mt-6">
-                <h2 className="mb-2 text-sm font-black uppercase tracking-wider text-stone-500">
+                <h2 className="mb-2 text-sm font-black text-muted">
                   {SECTOR_TITLE[g.sector]} · {g.items.length}
                 </h2>
                 <ul className="space-y-2">
@@ -172,9 +172,9 @@ export function Dictionary() {
         </>
       ) : (
         <div className="mt-4 space-y-3">
-          <p className="font-semibold text-stone-600">
+          <p className="font-semibold text-soft">
             To samo słowo, różne landy. Twój region:{" "}
-            <strong className="text-asphalt">{REGIONS[region].label}</strong> (zmienisz w Profilu).
+            <strong className="text-ink">{REGIONS[region].label}</strong> (zmienisz w Profilu).
           </p>
           {Object.values(REGIONAL_TIPS).map((tip) => {
             const mine = tip.variants.find((v) => variantMatchesRegion(v.region, region));
@@ -183,18 +183,18 @@ export function Dictionary() {
                 key={tip.id}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setOpenTip(tip)}
-                className="btn-3d flex w-full items-center gap-3 rounded-2xl border-2 border-stone-300 bg-white p-4 text-left"
+                className="btn-3d flex w-full items-center gap-3 rounded-2xl border-2 border-line-strong bg-surface p-4 text-left"
               >
-                <MapPin className="size-6 shrink-0 text-hivis-dark" strokeWidth={2.5} />
+                <MapPin className="size-6 shrink-0 text-warn-ink" strokeWidth={2.5} />
                 <div className="min-w-0 flex-1">
                   <div className="text-lg font-black leading-tight">{tip.title}</div>
                   {mine && (
-                    <div className="mt-0.5 font-bold text-amber-800">
+                    <div className="mt-0.5 font-bold text-warn-ink">
                       U Ciebie: <GenderedWord text={mine.word} />
                     </div>
                   )}
                 </div>
-                <ChevronRight className="size-6 shrink-0 text-stone-400" strokeWidth={3} />
+                <ChevronRight className="size-6 shrink-0 text-faint" strokeWidth={3} />
               </motion.button>
             );
           })}
@@ -213,23 +213,23 @@ function WordRow({ v, region }: { v: VocabEntry; region: Region }) {
   const g = v.gender ? GENDER_STYLES[v.gender] : null;
   const spoken = vocabSpeakText(v);
   return (
-    <li className={cn("overflow-hidden rounded-2xl border-2 bg-white", g ? g.border : "border-stone-200")}>
+    <li className={cn("overflow-hidden rounded-2xl border-2 bg-surface", g ? g.border : "border-line")}>
       <div className="flex items-center gap-2 p-3">
         <button className="min-w-0 flex-1 text-left" onClick={() => v.variants && setOpen((o) => !o)}>
           <div className="flex flex-wrap items-center gap-2">
             {v.gender && <ArticleBadge gender={v.gender} />}
             <span className={cn("text-xl font-black", g?.text)}>{v.de}</span>
           </div>
-          <div className="mt-0.5 font-bold text-stone-600">{v.pl}</div>
+          <div className="mt-0.5 font-bold text-soft">{v.pl}</div>
           {(v.plural || v.note) && (
-            <div className="mt-0.5 text-sm font-semibold text-stone-500">
+            <div className="mt-0.5 text-sm font-semibold text-muted">
               {v.plural && <>l.mn.: {v.plural}</>}
               {v.plural && v.note && " · "}
               {v.note}
             </div>
           )}
           {v.variants && (
-            <div className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-black text-amber-800">
+            <div className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-warn-soft px-2 py-0.5 text-xs font-black text-warn-ink">
               <MapPin className="size-3.5" strokeWidth={3} /> {v.variants.length}{" "}
               {plural(v.variants.length, "wariant regionalny", "warianty regionalne", "wariantów regionalnych")}
             </div>
@@ -243,14 +243,14 @@ function WordRow({ v, region }: { v: VocabEntry; region: Region }) {
             initial={{ height: 0 }}
             animate={{ height: "auto" }}
             exit={{ height: 0 }}
-            className="overflow-hidden border-t-2 border-stone-100 bg-stone-50"
+            className="overflow-hidden border-t-2 border-line bg-surface-2"
           >
             {v.variants.map((x) => {
               const mine = variantMatchesRegion(x.region, region);
               return (
-                <li key={x.region} className={cn("flex items-center gap-2 px-3 py-2", mine && "bg-amber-50")}>
+                <li key={x.region} className={cn("flex items-center gap-2 px-3 py-2", mine && "bg-warn-soft")}>
                   <span aria-hidden>{VARIANT_FLAGS[x.region]}</span>
-                  <span className="w-28 shrink-0 text-xs font-black uppercase text-stone-500">
+                  <span className="w-28 shrink-0 text-xs font-black text-muted">
                     {VARIANT_LABELS[x.region]}
                   </span>
                   <GenderedWord text={x.word} className="font-extrabold" />
